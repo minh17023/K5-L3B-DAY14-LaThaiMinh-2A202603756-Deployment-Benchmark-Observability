@@ -1,0 +1,15 @@
+{
+  "concurrency": 10,
+  "requests": 300,
+  "successful": 300,
+  "failed": 0,
+  "rps": 62.4,
+  "latency_ms": {
+    "avg": 158.4,
+    "p50": 148.1,
+    "p95": 185.7,
+    "p99": 1645.1
+  },
+  "error_rate": 0.0,
+  "slo_passed": true
+}

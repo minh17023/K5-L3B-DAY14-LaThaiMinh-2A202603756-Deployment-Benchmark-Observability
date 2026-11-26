@@ -1,0 +1,10 @@
+{
+  "version": "v2",
+  "accuracy": 0.9130434782608695,
+  "passed": 21,
+  "total": 23,
+  "avg_tokens": 142.8,
+  "total_cost_usd": 0.00285,
+  "cost_per_correct_usd": 0.000135,
+  "quality_gate": false
+}
