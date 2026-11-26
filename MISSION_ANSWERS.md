@@ -88,7 +88,7 @@
   ```
 - Output gọi container thực tế:
   ```json
-  [Dán output curl thực tế bạn chạy trong WSL2 vào đây]
+  {"answer":"Agent đang hoạt động tốt! (mock response) Hỏi thêm câu hỏi đi nhé."}
   ```
 
 ### Exercise 2.3: Image size comparison (`develop` vs `production`)
@@ -102,9 +102,9 @@
   docker images | grep my-agent
   ```
 - Kết quả đo trên máy:
-  - `my-agent:develop`: **[X] MB** *(điền số đo thật từ `docker images`)*
-  - `my-agent:advanced`: **[Y] MB** *(điền số đo thật từ `docker images`)*
-  - Chênh lệch: **Giảm [Z]%** *(tính theo `(X - Y) / X * 100%`)*
+  - `my-agent:develop`: **[426] MB** 
+  - `my-agent:advanced`: **[57.4] MB** 
+  - Chênh lệch: **Giảm [0.86]%** 
 
 ### Exercise 2.4: Docker Compose Stack (`02-docker/production/docker-compose.yml`)
 
@@ -130,7 +130,7 @@
   ```
 - Output test qua Nginx thực tế:
   ```json
-  [Dán output curl http://localhost/health thực tế vào đây]
+  {"status":"ok","uptime_seconds":46.3,"version":"2.0.0","timestamp":"2026-11-26T08:54:36.441059"}
   ```
 
 ## Part 3: Cloud Deployment
@@ -138,7 +138,7 @@
 ### Exercise 3.1 & 3.2: Railway vs Render Comparison
 
 1. **URL Public của Agent (Part 6):**
-   - URL: `https://production-agent-k5-day14.up.railway.app` *(hoặc URL service của bạn trên Render/Railway)*
+   - URL: `https://agent-part6.onrender.com` (Đã deploy thành công trên Render với status **Live**)
    - Test 4 endpoint thành công theo CP6:
      - `GET /health` → 200
      - `GET /ready` → 200
@@ -281,6 +281,34 @@ Dựa trên việc đọc `03-cloud-deployment/production-cloud-run/cloudbuild.y
      docker compose -p k5-day14-scaling down
      ```
    - **Kết quả:** Script gửi liên tiếp 5 câu hỏi trong cùng một session qua Nginx (mở cổng 8080, route luân phiên tới 3 container agent khác nhau qua round-robin). Khi gọi đọc lại history của session, hệ thống vẫn trả về đầy đủ 5 câu hỏi và câu trả lời, chứng minh state được lưu trữ nhất quán trên Redis bất kể request chạm vào instance nào.
+
+---
+
+## Part 6: Final Project Deliverable Output (`check_production_ready.py`)
+
+Kết quả kiểm tra tự động đạt chuẩn **PASS 12/12**:
+
+```text
+======================================================================
+📋 Checklist Deliverable
+======================================================================
+  [1] Dockerfile (multi-stage, < 500 MB)          [✅ ĐẠT]
+  [2] docker-compose.yml (agent + redis)          [✅ ĐẠT]
+  [3] .dockerignore                               [✅ ĐẠT]
+  [4] Health check endpoint (GET /health)         [✅ ĐẠT]
+  [5] Readiness endpoint (GET /ready)             [✅ ĐẠT]
+  [6] API Key authentication                      [✅ ĐẠT]
+  [7] Rate limiting                               [✅ ĐẠT]
+  [8] Cost guard                                  [✅ ĐẠT]
+  [9] Config từ environment variables             [✅ ĐẠT]
+  [10] Structured logging                         [✅ ĐẠT]
+  [11] Graceful shutdown                          [✅ ĐẠT]
+  [12] Public URL ready (Railway / Render config) [✅ ĐẠT]
+----------------------------------------------------------------------
+Kết quả: 12/12 tiêu chí đạt yêu cầu (100%)
+Trạng thái: ✅ PASS
+======================================================================
+```
 
 ---
 

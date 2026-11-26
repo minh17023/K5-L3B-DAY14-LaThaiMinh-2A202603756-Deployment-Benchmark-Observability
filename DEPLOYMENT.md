@@ -1,28 +1,28 @@
 # Deployment Information
 
 ## Public URL
-https://production-agent-k5-day14.up.railway.app
+https://agent-part6.onrender.com
 
 ## Platform
-Railway (hoặc Render)
+Render (Free Tier)
 
 ## Test Commands
 
 ### 1. Health Check (Liveness Probe)
 ```bash
-curl -sS -o /dev/null -w '%{http_code}\n' https://production-agent-k5-day14.up.railway.app/health
+curl -sS -o /dev/null -w '%{http_code}\n' https://agent-part6.onrender.com/health
 # Expected: 200
 ```
 
 ### 2. Readiness Check (Readiness Probe with Redis)
 ```bash
-curl -sS -o /dev/null -w '%{http_code}\n' https://production-agent-k5-day14.up.railway.app/ready
+curl -sS -o /dev/null -w '%{http_code}\n' https://agent-part6.onrender.com/ready
 # Expected: 200
 ```
 
 ### 3. API Test without Key (Authentication Required)
 ```bash
-curl -sS -o /dev/null -w '%{http_code}\n' -X POST https://production-agent-k5-day14.up.railway.app/ask \
+curl -sS -o /dev/null -w '%{http_code}\n' -X POST https://agent-part6.onrender.com/ask \
   -H "Content-Type: application/json" \
   -d '{"question":"Hello"}'
 # Expected: 401
@@ -30,7 +30,7 @@ curl -sS -o /dev/null -w '%{http_code}\n' -X POST https://production-agent-k5-da
 
 ### 4. API Test with Valid Key
 ```bash
-curl -sS -o /dev/null -w '%{http_code}\n' -X POST https://production-agent-k5-day14.up.railway.app/ask \
+curl -sS -o /dev/null -w '%{http_code}\n' -X POST https://agent-part6.onrender.com/ask \
   -H "X-API-Key: $AGENT_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"question":"Hello"}'
@@ -40,8 +40,8 @@ curl -sS -o /dev/null -w '%{http_code}\n' -X POST https://production-agent-k5-da
 ## Environment Variables Set
 - `PORT`: `8000`
 - `ENVIRONMENT`: `production`
-- `AGENT_API_KEY`: `[Key bí mật thiết lập trên Railway Dashboard]`
-- `REDIS_URL`: `redis://redis:6379/0` (hoặc URL Redis do Railway cấp)
+- `AGENT_API_KEY`: `[Key bí mật thiết lập trên Render Dashboard]`
+- `REDIS_URL`: `[Upstash Redis Connection String]`
 - `RATE_LIMIT_PER_MINUTE`: `10`
 - `DAILY_BUDGET_USD`: `10.0`
 
